@@ -82,6 +82,6 @@ const Modal = ({
 
 const $root = document.getElementById('root');
 
-Modl.defaultProps = defaultProps;
+Modal.defaultProps = defaultProps;
 
 export default Modal;

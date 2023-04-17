@@ -73,7 +73,6 @@ const quillConfig = {
   },
 };
 
-TextEditor.propTypes = propTypes;
 TextEditor.defaultProps = defaultProps;
 
 export default TextEditor;
