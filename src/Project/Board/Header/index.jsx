@@ -1,16 +1,44 @@
 import React from 'react';
 
-import { Button } from 'shared/components';
+import { Button, Select } from 'shared/components';
+import { useProject } from 'shared/hooks/useProject';
+import { useHistory } from 'react-router-dom'
+import { Header, BoardName, Div } from './Styles';
 
-import { Header, BoardName } from './Styles';
+const ProjectBoardHeader = () => {
+  const { currentProject, setProjectId } = useProject()
+  const history = useHistory()
+  function handleChange(value) {
+    setProjectId(value)
+    history.push(`/project/${value}`)
+  }
+  return (
 
-const ProjectBoardHeader = () => (
-  <Header>
-    <BoardName>Kanban board</BoardName>
-    {/* <a href="https://github.com/oldboyxx/jira_clone" target="_blank" rel="noreferrer noopener">
-      <Button icon="github">Github Repo</Button>
-    </a> */}
-  </Header>
-);
+    <Header>
+      <BoardName>Kanban board</BoardName>
+      <Div>
+        <Select name="project" value={currentProject} label="Select Project" options={projectOptions} onChange={(value) => handleChange(value)} />
+      </Div>
+      <Button icon="plus" onClick={() => history.push('/create-project')}>
+        Project
+      </Button>
+    </Header>
+  )
+}
+const projectOptions = [
+  {
+    value: "122605",
+    label: "Curent"
 
+  },
+  {
+    value: "sbdf",
+    label: "Ashish"
+  },
+  {
+    value: "id",
+    label: "Bhargav"
+  },
+
+]
 export default ProjectBoardHeader;

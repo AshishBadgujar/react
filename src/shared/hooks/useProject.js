@@ -1,9 +1,12 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { insertItemIntoArray, updateArrayItemById } from "../utils/javascript";
-
 const ProjectContext = createContext()
 
 export function ProjectProvider({ children }) {
+    useEffect(() => {
+        getProjectId()
+    }, [])
+    const [currentProject, setCurrentProject] = useState('122605')
     const [data, setData] = useState({
         project: {
             "id": 122605,
@@ -157,7 +160,20 @@ export function ProjectProvider({ children }) {
         }
     }
     )
+    function getProjectId() {
+        let proj = localStorage.getItem('current-project')
+        setCurrentProject(proj)
+    }
 
+    function setProjectId(id) {
+        try {
+            setCurrentProject(id)
+            localStorage.setItem('current-project', id.toString())
+            // history.push(`/project/${id}`)
+        } catch (error) {
+            console.log(error)
+        }
+    }
     function createIssue(variables) {
         let dateNow = new Date()
         let issue = {
@@ -256,7 +272,10 @@ export function ProjectProvider({ children }) {
         let issue = data.project.issues.find(({ id }) => id == issueId)
         let updatedComments = issue.comments.filter(i => i.id != commentId)
         optimisticUpdate(issueId, { updatedFields: { comments: updatedComments } })
+    }
 
+    function createProject(values) {
+        console.log(values)
     }
     return (
         <ProjectContext.Provider value={{
@@ -268,7 +287,10 @@ export function ProjectProvider({ children }) {
             createComment,
             createIssue,
             updateComment,
-            deleteComment
+            deleteComment,
+            createProject,
+            currentProject,
+            setProjectId
         }}>
             {children}
         </ProjectContext.Provider>

@@ -64,7 +64,7 @@ const SelectDropdown = ({
   const clearOptionValues = () => {
     $inputRef.current.value = '';
     $inputRef.current.focus();
-    onChange(isMulti ? [] : null);
+    // onChange(isMulti ? [] : null);
   };
 
   const handleInputKeyDown = event => {
@@ -153,7 +153,7 @@ const SelectDropdown = ({
 
   const filteredOptions = isMulti
     ? removeSelectedOptionsMulti(optionsFilteredBySearchValue)
-    : removeSelectedOptionsSingle(optionsFilteredBySearchValue);
+    : optionsFilteredBySearchValue;
 
   const isSearchValueInOptions = options.map(option => option.label).includes(searchValue);
   const isOptionCreatable = onCreate && searchValue && !isSearchValueInOptions;
@@ -169,7 +169,7 @@ const SelectDropdown = ({
         onChange={event => setSearchValue(event.target.value)}
       />
 
-      {!isValueEmpty && withClearValue && <ClearIcon type="close" onClick={clearOptionValues} />}
+      {/* {!isValueEmpty && withClearValue && <ClearIcon type="close" onClick={clearOptionValues} />} */}
 
       <Options ref={$optionsRef}>
         {filteredOptions.map(option => (
