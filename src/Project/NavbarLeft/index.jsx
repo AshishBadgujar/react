@@ -21,8 +21,8 @@ const ProjectNavbarLeft = ({ issueSearchModalOpen, issueCreateModalOpen }) => (
       <ItemText>Create Issue</ItemText>
     </Item>
 
-    <Bottom>
-      {/* <AboutTooltip
+    {/* <Bottom>
+      <AboutTooltip
         placement="right"
         offset={{ top: -218 }}
         renderLink={linkProps => (
@@ -31,8 +31,8 @@ const ProjectNavbarLeft = ({ issueSearchModalOpen, issueCreateModalOpen }) => (
             <ItemText>About</ItemText>
           </Item>
         )}
-      /> */}
-    </Bottom>
+      />
+    </Bottom> */}
   </NavLeft>
 );
 

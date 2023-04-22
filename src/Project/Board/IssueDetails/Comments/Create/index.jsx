@@ -15,12 +15,11 @@ const ProjectBoardIssueDetailsCommentsCreate = ({ issueId }) => {
   const [isCreating, setCreating] = useState(false);
   const [body, setBody] = useState('');
 
-  const { currentUser } = useCurrentUser();
-
+  const { currentUser, currentUserId } = useCurrentUser();
   const handleCommentCreate = async () => {
     try {
       setCreating(true);
-      createComment({ body, issueId, userId: currentUser.id })
+      createComment({ body, issueId, userId: currentUserId })
       setFormOpen(false);
       setCreating(false);
       setBody('');

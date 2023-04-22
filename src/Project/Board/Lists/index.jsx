@@ -9,16 +9,14 @@ import List from './List';
 import { Lists } from './Styles';
 import { useProject } from 'shared/hooks/useProject';
 
-
-
-const ProjectBoardLists = ({ project, filters }) => {
+const ProjectBoardLists = ({ project, users, filters }) => {
   const { currentUserId } = useCurrentUser();
   const { optimisticUpdate } = useProject()
 
   const handleIssueDrop = ({ draggableId, destination, source }) => {
     if (!isPositionChanged(source, destination)) return;
 
-    const issueId = Number(draggableId);
+    const issueId = draggableId;
 
     optimisticUpdate(issueId, {
       updatedFields: {
@@ -36,6 +34,7 @@ const ProjectBoardLists = ({ project, filters }) => {
             key={status}
             status={status}
             project={project}
+            users={users}
             filters={filters}
             currentUserId={currentUserId}
           />

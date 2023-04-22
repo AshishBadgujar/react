@@ -1,8 +1,8 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Route, useRouteMatch, useHistory } from 'react-router-dom';
 
 import useMergeState from 'shared/hooks/mergeState';
-import { Breadcrumbs, Modal } from 'shared/components';
+import { Breadcrumbs, Modal, PageLoader } from 'shared/components';
 
 import Header from './Header';
 import Filters from './Filters';
@@ -19,25 +19,29 @@ const defaultFilters = {
 };
 
 const ProjectBoard = () => {
-  const { data } = useProject()
-  const { project } = data;
+  const { data, users } = useProject()
   const match = useRouteMatch();
   const history = useHistory();
-
   const [filters, mergeFilters] = useMergeState(defaultFilters);
+
+  if (!data && !users) return <PageLoader />;
+
+  const project = data
+
 
   return (
     <Fragment>
       <Breadcrumbs items={['Projects', project.name, 'Kanban Board']} />
       <Header />
       <Filters
-        projectUsers={project.users}
+        projectUsers={users}
         defaultFilters={defaultFilters}
         filters={filters}
         mergeFilters={mergeFilters}
       />
       <Lists
         project={project}
+        users={users}
         filters={filters}
       />
       <Route
@@ -52,7 +56,7 @@ const ProjectBoard = () => {
             renderContent={modal => (
               <IssueDetails
                 issueId={routeProps.match.params.issueId}
-                projectUsers={project.users}
+                projectUsers={users}
                 modalClose={modal.close}
               />
             )}

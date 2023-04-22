@@ -31,7 +31,6 @@ const ProjectBoardIssueDetails = ({
   useEffect(() => {
     setIssue(fetchIssue(issueId))
   }, [data])
-
   const updateIssue = updatedFields => {
     optimisticUpdate(issueId, {
       updatedFields,

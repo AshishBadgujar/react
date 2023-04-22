@@ -19,7 +19,6 @@ import {
 
 const ProjectSidebar = ({ project }) => {
   const match = useRouteMatch();
-
   return (
     <Sidebar>
       <ProjectInfo>
@@ -43,10 +42,11 @@ const ProjectSidebar = ({ project }) => {
 };
 
 const renderLinkItem = (match, text, iconType, path) => {
+  console.log("match =", match)
   const isImplemented = !!path;
 
   const linkItemProps = isImplemented
-    ? { as: NavLink, exact: true, to: `${match.path}${path}` }
+    ? { as: NavLink, exact: true, to: `${match.url}${path}` }
     : { as: 'div' };
 
   return (

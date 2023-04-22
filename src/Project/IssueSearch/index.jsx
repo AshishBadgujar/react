@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useRouteMatch } from 'react-router-dom';
 
 import { sortByNewest } from 'shared/utils/javascript';
 import { IssueTypeIcon } from 'shared/components';
@@ -80,17 +80,20 @@ const ProjectIssueSearch = ({ project }) => {
   );
 };
 
-const renderIssue = issue => (
-  <Link key={issue.id} to={`/project/board/issues/${issue.id}`}>
-    <Issue>
-      <IssueTypeIcon type={issue.type} size={25} />
-      <IssueData>
-        <IssueTitle>{issue.title}</IssueTitle>
-        <IssueTypeId>{`${issue.type}-${issue.id}`}</IssueTypeId>
-      </IssueData>
-    </Issue>
-  </Link>
-);
+const renderIssue = issue => {
+  const match = useRouteMatch()
+  return (
+    <Link key={issue.id} to={`${match.url}/board/issues/${issue.id}`}>
+      <Issue>
+        <IssueTypeIcon type={issue.type} size={25} />
+        <IssueData>
+          <IssueTitle>{issue.title}</IssueTitle>
+          <IssueTypeId>{`${issue.type}-${issue.id}`}</IssueTypeId>
+        </IssueData>
+      </Issue>
+    </Link>
+  )
+};
 
 
 export default ProjectIssueSearch;

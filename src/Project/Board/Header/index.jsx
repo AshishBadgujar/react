@@ -6,7 +6,12 @@ import { useHistory } from 'react-router-dom'
 import { Header, BoardName, Div } from './Styles';
 
 const ProjectBoardHeader = () => {
-  const { currentProject, setProjectId } = useProject()
+  const { setProjectId, projects, data } = useProject()
+
+  const projectOptions = projects.map(item => {
+    return { value: item.id, label: item.name }
+  })
+
   const history = useHistory()
   function handleChange(value) {
     setProjectId(value)
@@ -16,12 +21,12 @@ const ProjectBoardHeader = () => {
 
     <Header>
       <BoardName>Kanban board</BoardName>
-      <Div>
-        <Select name="project" value={currentProject} label="Select Project" options={projectOptions} onChange={(value) => handleChange(value)} />
+      {/* <Div>
+        <Select name="project" value={data.id} label="Select Project" options={projectOptions} onChange={(value) => handleChange(value)} />
       </Div>
       <Button icon="plus" onClick={() => history.push('/create-project')}>
         Project
-      </Button>
+      </Button> */}
     </Header>
   )
 }

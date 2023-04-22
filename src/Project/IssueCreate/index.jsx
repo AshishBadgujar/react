@@ -24,8 +24,9 @@ import { useProject } from 'shared/hooks/useProject';
 
 
 const ProjectIssueCreate = ({ project, onCreate, modalClose }) => {
-  const { createIssue } = useProject()
+  const { createIssue, users } = useProject()
   const { currentUserId } = useCurrentUser();
+  const userOptions = () => users.map(user => ({ value: user.id, label: user.name }));
 
   return (
     <Form
@@ -50,7 +51,6 @@ const ProjectIssueCreate = ({ project, onCreate, modalClose }) => {
             ...values,
             status: IssueStatus.BACKLOG,
             projectId: project.id,
-            users: values.userIds.map(id => ({ id })),
           });
           toast.success('Issue has been successfully created.');
           onCreate();
@@ -127,7 +127,6 @@ const priorityOptions = Object.values(IssuePriority).map(priority => ({
   label: IssuePriorityCopy[priority],
 }));
 
-const userOptions = project => project.users.map(user => ({ value: user.id, label: user.name }));
 
 const renderType = ({ value: type }) => (
   <SelectItem>
@@ -144,7 +143,8 @@ const renderPriority = ({ value: priority }) => (
 );
 
 const renderUser = project => ({ value: userId, removeOptionValue }) => {
-  const user = project.users.find(({ id }) => id === userId);
+  const { users } = useProject()
+  const user = users.find(({ id }) => id === userId);
 
   return (
     <SelectItem

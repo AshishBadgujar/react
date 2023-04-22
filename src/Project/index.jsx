@@ -24,9 +24,8 @@ const Project = () => {
 
 
   if (!data) return <PageLoader />;
-  // if (error) return <PageError />;
 
-  const { project } = data;
+  const project = data;
   return (
     <ProjectPage>
       <NavbarLeft

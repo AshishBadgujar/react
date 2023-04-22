@@ -14,7 +14,8 @@ const defaultProps = {
   currentUserId: null,
 };
 
-const ProjectBoardList = ({ status, project, filters, currentUserId }) => {
+const ProjectBoardList = ({ status, project, users, filters, currentUserId }) => {
+
   const filteredIssues = filterIssues(project.issues, filters, currentUserId);
   const filteredListIssues = getSortedListIssues(filteredIssues, status);
   const allListIssues = getSortedListIssues(project.issues, status);
@@ -33,7 +34,7 @@ const ProjectBoardList = ({ status, project, filters, currentUserId }) => {
             data-testid={`board-list:${status}`}
           >
             {filteredListIssues.map((issue, index) => (
-              <Issue key={issue.id} projectUsers={project.users} issue={issue} index={index} />
+              <Issue key={issue.id} projectUsers={users} issue={issue} index={index} />
             ))}
             {provided.placeholder}
           </Issues>
@@ -65,8 +66,10 @@ const filterIssues = (projectIssues, filters, currentUserId) => {
 const getSortedListIssues = (issues, status) =>
   issues.filter(issue => issue.status === status).sort((a, b) => a.listPosition - b.listPosition);
 
+
 const formatIssuesCount = (allListIssues, filteredListIssues) => {
-  if (allListIssues.length !== filteredListIssues.length) {
+  console.log(allListIssues)
+  if (allListIssues?.length !== filteredListIssues?.length) {
     return `${filteredListIssues.length} of ${allListIssues.length}`;
   }
   return allListIssues.length;

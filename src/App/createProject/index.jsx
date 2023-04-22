@@ -28,6 +28,7 @@ const CreateProject = () => {
                 try {
                     createProject(values)
                     toast.success('Project created successfully.');
+                    history.push(`/`)
                 } catch (error) {
                     Form.handleAPIError(error, form);
                 }

@@ -153,7 +153,7 @@ const SelectDropdown = ({
 
   const filteredOptions = isMulti
     ? removeSelectedOptionsMulti(optionsFilteredBySearchValue)
-    : optionsFilteredBySearchValue;
+    : removeSelectedOptionsSingle(optionsFilteredBySearchValue);
 
   const isSearchValueInOptions = options.map(option => option.label).includes(searchValue);
   const isOptionCreatable = onCreate && searchValue && !isSearchValueInOptions;

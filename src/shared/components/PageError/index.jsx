@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { ErrorPage, ErrorPageInner, ErrorBox, StyledIcon, Title } from './Styles';
 import { useProject } from '../../hooks/useProject';
@@ -7,7 +7,15 @@ import { useHistory } from 'react-router-dom'
 
 const PageError = () => {
   const history = useHistory()
-  const { setProjectId } = useProject()
+  const { setProjectId, projects, data } = useProject()
+
+  useEffect(() => {
+    // if (data) history.push(`/project/${data.id}`)
+  }, [data])
+
+  const projectOptions = projects.map(item => {
+    return { value: item.id, label: item.name }
+  })
   function handleChange(value) {
     setProjectId(value)
     history.push(`/project/${value}`)
@@ -23,19 +31,5 @@ const PageError = () => {
     </ErrorPage>
   );
 }
-const projectOptions = [
-  {
-    value: "122605",
-    label: "Curent"
 
-  },
-  {
-    value: "sbdf",
-    label: "Ashish"
-  },
-  {
-    value: "id",
-    label: "Bhargav"
-  },
-]
 export default PageError;
