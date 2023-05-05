@@ -4,7 +4,7 @@
   "author": "Ashish Badgujar",
   "scripts": {
     "dev": "set NODE_OPTIONS=--openssl-legacy-provider && webpack-dev-server",
-    "build": "set NODE_OPTIONS=--openssl-legacy-provider && rm -rf build && webpack --config webpack.config.production.js --progress --openssl-legacy-provider"
+    "build": "export NODE_OPTIONS=--openssl-legacy-provider && rm -rf build && webpack --config webpack.config.production.js --progress --openssl-legacy-provider"
   },
   "devDependencies": {
     "@babel/core": "^7.7.4",

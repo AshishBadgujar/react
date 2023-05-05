@@ -1,5 +1,4 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import PropTypes from 'prop-types';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
 
