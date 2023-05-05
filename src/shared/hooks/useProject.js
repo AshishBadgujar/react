@@ -219,6 +219,7 @@ export function ProjectProvider({ children }) {
         let issue = {
             ...variables,
             listPosition: -1,
+            comments: [],
             createdAt: dateNow.toISOString(),
             id: nanoid(10)
         }
