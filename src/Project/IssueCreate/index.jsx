@@ -46,13 +46,13 @@ const ProjectIssueCreate = ({ project, onCreate, modalClose }) => {
         priority: Form.is.required(),
       }}
       onSubmit={async (values, form) => {
+        console.log("formvalues=", values)
         try {
-          createIssue({
+          await createIssue({
             ...values,
             status: IssueStatus.BACKLOG,
-            projectId: project.id,
           });
-          toast.success('Issue has been successfully created.');
+          toast.success('Issue successfully created.');
           onCreate();
         } catch (error) {
           Form.handleAPIError(error, form);

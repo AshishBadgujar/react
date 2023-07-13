@@ -5,10 +5,8 @@ import { TextEditor, TextEditedContent, Button } from 'shared/components';
 
 import { Title, EmptyLabel, Actions } from './Styles';
 
-
-
 const ProjectBoardIssueDetailsDescription = ({ issue, updateIssue }) => {
-  const [description, setDescription] = useState(issue.description || '');
+  const [description, setDescription] = useState(issue.description);
   const [isEditing, setEditing] = useState(false);
 
   const handleUpdate = () => {
@@ -16,7 +14,7 @@ const ProjectBoardIssueDetailsDescription = ({ issue, updateIssue }) => {
     updateIssue({ description });
   };
 
-  const isDescriptionEmpty = getTextContentsFromHtmlString(description).trim().length === 0;
+  const isDescriptionEmpty = getTextContentsFromHtmlString(issue.description).trim().length === 0;
 
   return (
     <Fragment>
@@ -25,7 +23,7 @@ const ProjectBoardIssueDetailsDescription = ({ issue, updateIssue }) => {
         <Fragment>
           <TextEditor
             placeholder="Describe the issue"
-            defaultValue={description}
+            defaultValue={issue.description}
             onChange={setDescription}
           />
           <Actions>
@@ -42,7 +40,7 @@ const ProjectBoardIssueDetailsDescription = ({ issue, updateIssue }) => {
           {isDescriptionEmpty ? (
             <EmptyLabel onClick={() => setEditing(true)}>Add a description...</EmptyLabel>
           ) : (
-            <TextEditedContent content={description} onClick={() => setEditing(true)} />
+            <TextEditedContent content={issue.description} onClick={() => setEditing(true)} />
           )}
         </Fragment>
       )}

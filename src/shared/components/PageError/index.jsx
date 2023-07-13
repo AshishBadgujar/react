@@ -1,23 +1,26 @@
 import React, { useEffect } from 'react';
-
-import { ErrorPage, ErrorPageInner, ErrorBox, StyledIcon, Title } from './Styles';
+import { ErrorPage, ErrorPageInner, ErrorBox, Title } from './Styles';
 import { useProject } from '../../hooks/useProject';
 import { Select } from 'shared/components';
+import fireStore from 'shared/utils/services';
 import { useHistory } from 'react-router-dom'
 
 const PageError = () => {
   const history = useHistory()
-  const { setProjectId, projects, data } = useProject()
+  const { setProjects, projects } = useProject()
 
   useEffect(() => {
-    // if (data) history.push(`/project/${data.id}`)
-  }, [data])
+    async function fetchData() {
+      let res = await fireStore.getProjects()
+      setProjects(res)
+    }
+    fetchData()
+  }, [])
 
   const projectOptions = projects.map(item => {
     return { value: item.id, label: item.name }
   })
   function handleChange(value) {
-    setProjectId(value)
     history.push(`/project/${value}`)
   }
   return (

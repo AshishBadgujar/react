@@ -24,9 +24,10 @@ const ProjectBoardIssueDetailsComment = ({ issueId, comment }) => {
   const [isUpdating, setUpdating] = useState(false);
   const [body, setBody] = useState(comment.body);
 
-  const handleCommentDelete = async () => {
+  const handleCommentDelete = async (model) => {
     try {
-      deleteComment(issueId, comment.id)
+      await deleteComment(issueId, comment.id)
+      model.close()
     } catch (error) {
       toast.error(error);
     }
@@ -35,7 +36,7 @@ const ProjectBoardIssueDetailsComment = ({ issueId, comment }) => {
   const handleCommentUpdate = async () => {
     try {
       setUpdating(true);
-      updateComment(issueId, comment.id, body)
+      await updateComment(issueId, comment.id, body)
       setUpdating(false);
       setFormOpen(false);
     } catch (error) {

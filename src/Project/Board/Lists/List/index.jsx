@@ -2,13 +2,9 @@ import React from 'react';
 import moment from 'moment';
 import { Droppable } from 'react-beautiful-dnd';
 import { intersection } from 'lodash';
-
 import { IssueStatusCopy } from 'shared/constants/issues';
-
 import Issue from './Issue';
 import { List, Title, IssuesCount, Issues } from './Styles';
-
-
 
 const defaultProps = {
   currentUserId: null,
@@ -68,7 +64,6 @@ const getSortedListIssues = (issues, status) =>
 
 
 const formatIssuesCount = (allListIssues, filteredListIssues) => {
-  console.log(allListIssues)
   if (allListIssues?.length !== filteredListIssues?.length) {
     return `${filteredListIssues.length} of ${allListIssues.length}`;
   }

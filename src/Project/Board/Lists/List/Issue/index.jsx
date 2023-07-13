@@ -10,7 +10,7 @@ import { IssueLink, Issue, Title, Bottom, Assignees, AssigneeAvatar } from './St
 const ProjectBoardListIssue = ({ projectUsers, issue, index }) => {
   const match = useRouteMatch();
 
-  const assignees = issue.userIds.map(userId => projectUsers.find(user => user.id === userId));
+  // const assignees = issue.userIds.map(userId => projectUsers.find(user => user.id === userId));
 
   return (
     <Draggable draggableId={issue.id.toString()} index={index}>
@@ -29,7 +29,7 @@ const ProjectBoardListIssue = ({ projectUsers, issue, index }) => {
                 <IssueTypeIcon type={issue.type} />
                 <IssuePriorityIcon priority={issue.priority} top={-1} left={4} />
               </div>
-              <Assignees>
+              {/* <Assignees>
                 {assignees.map(user => (
                   <AssigneeAvatar
                     key={user.id}
@@ -38,7 +38,7 @@ const ProjectBoardListIssue = ({ projectUsers, issue, index }) => {
                     name={user.name}
                   />
                 ))}
-              </Assignees>
+              </Assignees> */}
             </Bottom>
           </Issue>
         </IssueLink>

@@ -24,11 +24,10 @@ const ProjectBoard = () => {
   const history = useHistory();
   const [filters, mergeFilters] = useMergeState(defaultFilters);
 
-  if (!data && !users) return <PageLoader />;
+  if (users.length == 0) return <PageLoader />;
+  if (data == {}) return <PageLoader />;
 
   const project = data
-
-
   return (
     <Fragment>
       <Breadcrumbs items={['Projects', project.name, 'Kanban Board']} />

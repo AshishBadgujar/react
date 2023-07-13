@@ -6,11 +6,11 @@ import { Form, Breadcrumbs } from 'shared/components';
 
 import { FormCont, FormHeading, FormElement, ActionButton } from './Styles';
 import { useProject } from 'shared/hooks/useProject';
-
-
+import { useHistory } from 'react-router-dom';
 
 const CreateProject = () => {
     const { createProject } = useProject()
+    const history = useHistory()
     return (
         <Form
             initialValues={Form.initialValues(_, get => ({
@@ -26,9 +26,13 @@ const CreateProject = () => {
             }}
             onSubmit={async (values, form) => {
                 try {
-                    createProject(values)
-                    toast.success('Project created successfully.');
-                    history.push(`/`)
+                    let id = await createProject(values)
+                    if (id) {
+                        toast.success('Project created successfully.');
+                        history.push(`/`)
+                    } else {
+                        toast.error("Failed to create")
+                    }
                 } catch (error) {
                     Form.handleAPIError(error, form);
                 }
@@ -36,6 +40,7 @@ const CreateProject = () => {
         >
             <FormCont>
                 <FormElement>
+                    <Breadcrumbs items={["Let's create a new", "project"]} />
                     <FormHeading>Create Project</FormHeading>
 
                     <Form.Field.Input name="name" label="Name" />

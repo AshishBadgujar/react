@@ -42,7 +42,6 @@ const ProjectSidebar = ({ project }) => {
 };
 
 const renderLinkItem = (match, text, iconType, path) => {
-  console.log("match =", match)
   const isImplemented = !!path;
 
   const linkItemProps = isImplemented

@@ -24,13 +24,18 @@ const ProjectBoardIssueDetails = ({
 }) => {
 
   const { data, optimisticUpdate, fetchIssue } = useProject()
-  const [issue, setIssue] = useState(fetchIssue(issueId))
+  const [issue, setIssue] = useState({})
+
+  useEffect(() => {
+    async function fetchData() {
+      let res = await fetchIssue(issueId)
+      setIssue(res)
+    }
+    fetchData();
+  }, [data])
 
   if (!issue) return <Loader />;
 
-  useEffect(() => {
-    setIssue(fetchIssue(issueId))
-  }, [data])
   const updateIssue = updatedFields => {
     optimisticUpdate(issueId, {
       updatedFields,
@@ -43,13 +48,6 @@ const ProjectBoardIssueDetails = ({
       <TopActions>
         <Type issue={issue} updateIssue={updateIssue} />
         <TopActionsRight>
-          {/* <AboutTooltip
-            renderLink={linkProps => (
-              <Button icon="feedback" variant="empty" {...linkProps}>
-                Give feedback
-              </Button>
-            )}
-          /> */}
           <CopyLinkButton variant="empty" />
           <Delete issue={issue} modalClose={modalClose} />
           <Button icon="close" iconSize={24} variant="empty" onClick={modalClose} />
