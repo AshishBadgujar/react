@@ -46,11 +46,12 @@ Form.Field = mapValues(Field, FieldComponent => ({ name, validate, ...props }) =
   </FormikField>
 ));
 
-Form.initialValues = (data, getFieldValues) =>
+Form.initialValues = (data, getFieldValues) => {
   getFieldValues((key, defaultValue = '') => {
     const value = get(data, key);
     return value === undefined || value === null ? defaultValue : value;
-  });
+  })
+};
 
 Form.handleAPIError = (error, form) => {
   if (error.data.fields) {

@@ -2,7 +2,7 @@ import React from 'react';
 import { Route, Redirect, useRouteMatch, useHistory } from 'react-router-dom';
 
 import { createQueryParamModalHelpers } from 'shared/utils/queryParamModal';
-import { PageLoader, PageError, Modal } from 'shared/components';
+import { PageLoader, Modal } from 'shared/components';
 
 import NavbarLeft from './NavbarLeft';
 import Sidebar from './Sidebar';
@@ -22,10 +22,8 @@ const Project = () => {
   const issueSearchModalHelpers = createQueryParamModalHelpers('issue-search');
   const issueCreateModalHelpers = createQueryParamModalHelpers('issue-create');
 
-
   if (!data) return <PageLoader />;
 
-  const project = data;
   return (
     <ProjectPage>
       <NavbarLeft
@@ -33,7 +31,7 @@ const Project = () => {
         issueCreateModalOpen={issueCreateModalHelpers.open}
       />
 
-      <Sidebar project={project} />
+      <Sidebar project={data} />
 
       {issueSearchModalHelpers.isOpen() && (
         <Modal
@@ -42,7 +40,7 @@ const Project = () => {
           variant="aside"
           width={600}
           onClose={issueSearchModalHelpers.close}
-          renderContent={() => <IssueSearch project={project} />}
+          renderContent={() => <IssueSearch project={data} />}
         />
       )}
 
@@ -55,7 +53,7 @@ const Project = () => {
           onClose={issueCreateModalHelpers.close}
           renderContent={modal => (
             <IssueCreate
-              project={project}
+              project={data}
               onCreate={() => history.push(`${match.url}/board`)}
               modalClose={modal.close}
             />
@@ -70,7 +68,7 @@ const Project = () => {
 
       <Route
         path={`${match.path}/settings`}
-        render={() => <ProjectSettings project={project} />}
+        render={() => <ProjectSettings project={data} />}
       />
 
       {match.isExact && <Redirect to={`${match.url}/board`} />}

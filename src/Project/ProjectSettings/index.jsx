@@ -2,23 +2,24 @@ import React from 'react';
 
 import { ProjectCategory, ProjectCategoryCopy } from 'shared/constants/projects';
 import toast from 'shared/utils/toast';
-import { Form, Breadcrumbs } from 'shared/components';
+import { Form, Breadcrumbs, PageLoader } from 'shared/components';
 
 import { FormCont, FormHeading, FormElement, ActionButton } from './Styles';
 import { useProject } from 'shared/hooks/useProject';
 
-
-
 const ProjectSettings = ({ project }) => {
+  console.log("myproject=", project)
   const { updateProject } = useProject()
+
+  if (Object.keys(project).length === 0) return <PageLoader />;
   return (
     <Form
-      initialValues={Form.initialValues(project, get => ({
-        name: get('name'),
-        url: get('url'),
-        category: get('category'),
-        description: get('description'),
-      }))}
+      initialValues={{
+        name: project.name,
+        description: project.description,
+        url: project.url,
+        category: project.category
+      }}
       validations={{
         name: [Form.is.required(), Form.is.maxLength(100)],
         url: Form.is.url(),
