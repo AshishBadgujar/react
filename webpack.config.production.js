@@ -9,13 +9,13 @@ module.exports = {
     },
     output: {
         path: path.resolve(__dirname, 'build'),
-        filename: '[name]-[hash].js',
+        filename: '[name].js',
         publicPath: '/',
     },
     module: {
         rules: [
             {
-                test: /\.jsx?$/,
+                test: /\.(jsx|js|mjs)?$/,
                 exclude: /node_modules/,
                 use: ['babel-loader'],
             },
@@ -30,11 +30,11 @@ module.exports = {
                 ],
             },
             {
-                test: /\.(jpe?g|png|gif|svg)$/,
+                test: /\.(jpe?g|png|gif|woff2?|eot|ttf|otf|svg)$/,
                 use: [
                     {
                         loader: 'url-loader',
-                        options: { name: '[name]-[hash].[ext]', limit: 10000 },
+                        options: { limit: 10000 },
                     },
                 ],
             },
@@ -43,7 +43,7 @@ module.exports = {
                 use: [
                     {
                         loader: 'file-loader',
-                        options: { name: '[name]-[hash].[ext]' },
+                        options: { name: '[name].[ext]' },
                     },
                 ],
             },
@@ -51,7 +51,7 @@ module.exports = {
     },
     resolve: {
         modules: [path.join(__dirname, 'src'), 'node_modules'],
-        extensions: ['*', '.js', '.jsx', '.css'],
+        extensions: ['.*', '.mjs', '.js', '.jsx', ".css"],
     },
     plugins: [
         new HtmlWebpackPlugin({
