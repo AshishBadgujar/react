@@ -9,13 +9,13 @@ module.exports = {
     },
     output: {
         path: path.resolve(__dirname, 'build'),
-        filename: '[name].js',
+        filename: '[name]-[hash].js',
         publicPath: '/',
     },
     module: {
         rules: [
             {
-                test: /\.(jsx|js|mjs)?$/,
+                test: /\.jsx?$/,
                 exclude: /node_modules/,
                 use: ['babel-loader'],
             },
@@ -30,11 +30,11 @@ module.exports = {
                 ],
             },
             {
-                test: /\.(jpe?g|png|gif|woff2?|eot|ttf|otf|svg)$/,
+                test: /\.(jpe?g|png|gif|svg)$/,
                 use: [
                     {
                         loader: 'url-loader',
-                        options: { limit: 10000 },
+                        options: { name: '[name]-[hash].[ext]', limit: 10000 },
                     },
                 ],
             },
@@ -43,7 +43,7 @@ module.exports = {
                 use: [
                     {
                         loader: 'file-loader',
-                        options: { name: '[name].[ext]' },
+                        options: { name: '[name]-[hash].[ext]' },
                     },
                 ],
             },
@@ -51,19 +51,33 @@ module.exports = {
     },
     resolve: {
         modules: [path.join(__dirname, 'src'), 'node_modules'],
-        extensions: ['.*', '.mjs', '.js', '.jsx', ".css"],
+        extensions: ['*', '.js', '.jsx', '.css'],
     },
+    devtool: 'source-map',
     plugins: [
+        new webpack.DefinePlugin({
+            'process.env.NODE_ENV': JSON.stringify('production'),
+        }),
         new HtmlWebpackPlugin({
             template: path.join(__dirname, 'src/index.html'),
             favicon: path.join(__dirname, 'src/favicon.png'),
         }),
-        new webpack.DefinePlugin({
-            'process.env': {
-                NODE_ENV: JSON.stringify('production'),
-                API_URL: JSON.stringify('https://jira-api.ivorreic.com'),
-            },
+        // Add your Firebase initialization code here
+        new webpack.ProvidePlugin({
+            firebase: 'firebase/app',
         }),
-        new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
     ],
+    optimization: {
+        runtimeChunk: 'single',
+        moduleIds: 'hashed',
+        splitChunks: {
+            cacheGroups: {
+                vendor: {
+                    test: /[\\/]node_modules[\\/]/,
+                    name: 'vendors',
+                    chunks: 'all',
+                },
+            },
+        },
+    },
 };
