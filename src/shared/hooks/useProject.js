@@ -141,6 +141,7 @@ export function ProjectProvider({ children }) {
             deleteComment,
             createProject,
             setProjects,
+            setProjectId,
             projects,
             users
         }}>

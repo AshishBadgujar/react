@@ -7,12 +7,13 @@ import { useHistory } from 'react-router-dom'
 
 const PageError = () => {
   const history = useHistory()
-  const { setProjects, projects } = useProject()
+  const { setProjectId, setProjects, projects } = useProject()
 
   useEffect(() => {
     async function fetchData() {
       let res = await fireStore.getProjects()
       setProjects(res)
+      console.log("all projects=", res)
     }
     fetchData()
   }, [])
@@ -21,6 +22,7 @@ const PageError = () => {
     return { value: item.id, label: item.name }
   })
   function handleChange(value) {
+    setProjectId(value)
     history.push(`/project/${value}`)
   }
   return (
